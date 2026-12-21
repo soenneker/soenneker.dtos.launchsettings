@@ -42,7 +42,11 @@ public sealed class LaunchProfile
     /// A collection of environment variables to set for the launch profile.
     /// </summary>
     [JsonPropertyName("environmentVariables")]
-    public Dictionary<string, string> EnvironmentVariables { get; set; } = [];
+    public Dictionary<string, string> EnvironmentVariables
+    {
+        get => SettingsDictionary<string>.Get(ref field);
+        set;
+    } = SettingsDictionary<string>.Uninitialized;
 
     /// <summary>
     /// The URI used for debugging inspection (typically for Node.js or browser-based debugging).
