@@ -12,11 +12,7 @@ public sealed class LaunchSettings
     /// A dictionary of launch profiles, where the key is the profile name.
     /// </summary>
     [JsonPropertyName("profiles")]
-    public Dictionary<string, LaunchProfile> Profiles
-    {
-        get => SettingsDictionary<LaunchProfile>.Get(ref field);
-        set;
-    } = SettingsDictionary<LaunchProfile>.Uninitialized;
+    public Dictionary<string, LaunchProfile> Profiles { get; set; } = [];
 
     /// <summary>
     /// Optional IIS settings used during development when targeting IIS Express.
